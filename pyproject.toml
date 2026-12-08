@@ -6,13 +6,15 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     # A range, never an exact pin: evals pin Inspect themselves and the kit has to resolve next to them.
-    "inspect-ai>=0.3.259",
+    # 0.3.264 is the first release with the `<analysis>` rule that `compaction` copies.
+    "inspect-ai>=0.3.264",
 ]
 
 [dependency-groups]
 dev = [
     "mypy",
     "pytest",
+    "pytest-asyncio",
     "ruff",
 ]
 
@@ -31,6 +33,10 @@ extend-select = ["I", "SLF001"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["SLF001"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 
 [tool.mypy]
 strict = true
