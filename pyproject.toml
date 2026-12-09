@@ -3,6 +3,8 @@ name = "epoch-inspect-kit"
 version = "0.0.1"
 description = "Inspect code shared between Epoch evals."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.13"
 dependencies = [
     # A range, never an exact pin: evals pin Inspect themselves and the kit has to resolve next to them.
