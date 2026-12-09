@@ -5,7 +5,7 @@ description = "Inspect code shared between Epoch evals."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.13"
+requires-python = ">=3.12"
 dependencies = [
     # A range, never an exact pin: evals pin Inspect themselves and the kit has to resolve next to them.
     # 0.3.264 is the first release with the `<analysis>` rule that `compaction` copies.
@@ -26,7 +26,7 @@ build-backend = "hatchling.build"
 
 [tool.ruff]
 line-length = 100
-target-version = "py313"
+target-version = "py312"
 
 [tool.ruff.lint]
 # I: sorts imports
@@ -43,4 +43,4 @@ asyncio_default_fixture_loop_scope = "function"
 [tool.mypy]
 strict = true
 # Check against the floor, so newer standard-library features fail here and not in an eval.
-python_version = "3.13"
+python_version = "3.12"
